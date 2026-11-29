@@ -986,17 +986,16 @@ function drawSubs(t){
   const lh=size*1.18;
   screen(ctx);ctx.save();
   // fascia scura per leggibilità
-  const gr=ctx.createLinearGradient(0,H-260,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${.5*a})`);ctx.fillStyle=gr;ctx.fillRect(0,H-260,W,260);
+  const gr=ctx.createLinearGradient(0,H-320,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${.5*a})`);ctx.fillStyle=gr;ctx.fillRect(0,H-320,W,320);
   const sc=lerp(.86,1,backE(kin));
-  const baseY=H-58-(lines.length-1)*lh;
+  const baseY=H-112-(lines.length-1)*lh;
   ctx.translate(270,baseY);ctx.scale(sc,sc);ctx.translate(-270,-baseY);
   ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';ctx.miterLimit=2;
   if(shout){ctx.font='800 15px "Baloo 2", system-ui, sans-serif';ctx.lineWidth=5;ctx.strokeStyle='#000';ctx.strokeText(cue[3],270,baseY-lh+4);ctx.fillStyle='#fff';ctx.fillText(cue[3],270,baseY-lh+4);}
   ctx.font=font;
   lines.forEach((l,i)=>{const y=baseY+i*lh;
     ctx.lineWidth=shout?9:7.5;ctx.strokeStyle='#000';ctx.strokeText(l,270,y);
-    ctx.fillStyle='#ffd83a';ctx.fillText(l,270,y);
-    ctx.save();ctx.globalAlpha=a*.35;ctx.fillStyle='#fff8c8';ctx.beginPath();ctx.rect(0,y-size*.78,W,size*.28);ctx.clip();ctx.fillText(l,270,y);ctx.restore();
+    ctx.fillStyle='#ffffff';ctx.fillText(l,270,y);
   });
   ctx.restore();
 }
@@ -1038,7 +1037,7 @@ function render(t,rt){
 }
 
 const btn=document.getElementById('play'),bar=document.getElementById('bar'),tl=document.getElementById('time');
-let t=0,rt=0,playing=false,last=performance.now(),scrubbing=false;
+let t=0,rt=0,playing=false,last=performance.now(),scrubbing=false,stopped=false;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function upd(){btn.textContent=playing?'Pausa':(t>=DUR-.01?'Replay':'Play');}
 function toggle(){if(t>=DUR-.01){t=0;playing=true}else playing=!playing;upd()}
@@ -1054,13 +1053,17 @@ function frame(now){
   if(!scrubbing)bar.value=t;
   bar.style.setProperty('--p',(t/DUR*100)+'%');
   tl.textContent=fmt(t)+' / '+fmt(DUR);
-  requestAnimationFrame(frame);
+  if(!stopped)requestAnimationFrame(frame);
 }
 // stato iniziale: se l'utente preferisce meno movimento, parte in pausa sul titolo
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce){t=2.6;playing=false}else{playing=true}
 upd();
 window.__seek=(v)=>{t=v;playing=false;upd()};
+// esportazione video: tempo video -> tempo della storia (tratti rallentati per la voce)
+window.__renderAt=(tv,knots)=>{let ts=tv;for(let i=1;i<knots.length;i++){const[a0,b0]=knots[i-1],[a1,b1]=knots[i];if(tv<=a1||i===knots.length-1){ts=b0+(b1-b0)*clamp((tv-a0)/(a1-a0));break;}}
+  render(Math.min(ts,DUR-.001),tv);return ts;};
+window.__stop=()=>{stopped=true};
 if(document.fonts)document.fonts.ready.then(()=>{for(const k in wrapCache)delete wrapCache[k]});
 requestAnimationFrame(frame);
 })();
