@@ -1,0 +1,58 @@
+name: Passato Remoto → Facebook
+
+on:
+  schedule:
+    # ogni 15 minuti, lontano dallo scoccare dell'ora (GitHub è più lento lì)
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Prova: scrive i teaser senza pubblicarli su Facebook'
+        type: boolean
+        default: true
+
+concurrency:
+  group: passatoremoto-facebook
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install "anthropic>=2.14,<3" "feedparser>=6.0" "requests>=2.31"
+
+      - name: Pubblica i nuovi articoli
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: python passatoremoto_fb.py
+
+      - name: Salva gli articoli già pubblicati
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain passatoremoto_fb_state.json)" ]; then
+            git config user.name "passatoremoto-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add passatoremoto_fb_state.json
+            git commit -m "Passato Remoto: aggiorna articoli pubblicati su Facebook"
+            git push
+          fi
