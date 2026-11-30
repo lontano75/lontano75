@@ -1,0 +1,50 @@
+[
+  {
+    "chiave": "ritmo",
+    "nome": "Ritmo",
+    "min": "contemplativo",
+    "max": "trascinante"
+  },
+  {
+    "chiave": "lingua",
+    "nome": "Lingua",
+    "min": "piana",
+    "max": "densa"
+  },
+  {
+    "chiave": "tono",
+    "nome": "Tono",
+    "min": "luminoso",
+    "max": "nero"
+  },
+  {
+    "chiave": "mondo",
+    "nome": "Mondo",
+    "min": "realistico",
+    "max": "fantastico"
+  },
+  {
+    "chiave": "emozione",
+    "nome": "Emozione",
+    "min": "cerebrale",
+    "max": "viscerale"
+  },
+  {
+    "chiave": "lunghezza",
+    "nome": "Lunghezza",
+    "min": "breve",
+    "max": "mattone"
+  },
+  {
+    "chiave": "sguardo",
+    "nome": "Sguardo",
+    "min": "intimo",
+    "max": "affresco storico"
+  },
+  {
+    "chiave": "finale",
+    "nome": "Finale",
+    "min": "chiuso",
+    "max": "aperto"
+  }
+]

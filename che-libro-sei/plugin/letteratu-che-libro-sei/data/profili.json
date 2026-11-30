@@ -1,0 +1,152 @@
+[
+  {
+    "chiave": "cartografo",
+    "nome": "Il Cartografo di mondi",
+    "descrizione": "Ti piace perderti in universi costruiti pezzo per pezzo, con mappe, genealogie e regole proprie. Un libro lungo per te è una promessa.",
+    "vettore": {
+      "ritmo": 3,
+      "lingua": 2,
+      "tono": 2,
+      "mondo": 4,
+      "emozione": 2,
+      "lunghezza": 4,
+      "sguardo": 3,
+      "finale": 1
+    }
+  },
+  {
+    "chiave": "investigatore",
+    "nome": "L'Investigatore notturno",
+    "descrizione": "Leggi con il fiato sospeso e una matita in mano per segnare gli indizi. Vuoi una trama che corre e un finale che torna.",
+    "vettore": {
+      "ritmo": 4,
+      "lingua": 0,
+      "tono": 3,
+      "mondo": 0,
+      "emozione": 1,
+      "lunghezza": 2,
+      "sguardo": 1,
+      "finale": 0
+    }
+  },
+  {
+    "chiave": "cuore",
+    "nome": "Il Cuore esposto",
+    "descrizione": "Cerchi personaggi che ti restano accanto per settimane. Non ti spaventa piangere, anzi: è il segno che il libro ha funzionato.",
+    "vettore": {
+      "ritmo": 2,
+      "lingua": 1,
+      "tono": 2,
+      "mondo": 0,
+      "emozione": 4,
+      "lunghezza": 2,
+      "sguardo": 1,
+      "finale": 1
+    }
+  },
+  {
+    "chiave": "alchimista",
+    "nome": "L'Alchimista delle parole",
+    "descrizione": "Ti fermi sulle frasi, rileggi, sottolinei. Ami i libri che si aprono a più letture e non ti danno tutte le risposte.",
+    "vettore": {
+      "ritmo": 1,
+      "lingua": 4,
+      "tono": 2,
+      "mondo": 2,
+      "emozione": 2,
+      "lunghezza": 2,
+      "sguardo": 1,
+      "finale": 4
+    }
+  },
+  {
+    "chiave": "testimone",
+    "nome": "Il Testimone",
+    "descrizione": "Leggi per capire come la Storia passa sopra le persone. Ti interessano le epoche, le guerre, le ingiustizie raccontate da vicino.",
+    "vettore": {
+      "ritmo": 2,
+      "lingua": 2,
+      "tono": 3,
+      "mondo": 0,
+      "emozione": 3,
+      "lunghezza": 3,
+      "sguardo": 4,
+      "finale": 1
+    }
+  },
+  {
+    "chiave": "viaggiatore",
+    "nome": "Il Viaggiatore lento",
+    "descrizione": "Ti piace prenderti tempo, entrare in una famiglia o in un secolo e restarci. I classici per te sono amici, non compiti.",
+    "vettore": {
+      "ritmo": 1,
+      "lingua": 3,
+      "tono": 2,
+      "mondo": 0,
+      "emozione": 3,
+      "lunghezza": 4,
+      "sguardo": 3,
+      "finale": 1
+    }
+  },
+  {
+    "chiave": "esploratore",
+    "nome": "L'Esploratore del futuro",
+    "descrizione": "Ti accendono le idee: società immaginate, mondi possibili, domande su dove stiamo andando. La trama serve a mettere alla prova un pensiero.",
+    "vettore": {
+      "ritmo": 3,
+      "lingua": 1,
+      "tono": 3,
+      "mondo": 4,
+      "emozione": 1,
+      "lunghezza": 2,
+      "sguardo": 4,
+      "finale": 2
+    }
+  },
+  {
+    "chiave": "sognatore",
+    "nome": "Il Sognatore lieve",
+    "descrizione": "Vuoi libri brevi che ti lasciano qualcosa di luminoso, magari con un tocco di magia. Leggi per respirare meglio.",
+    "vettore": {
+      "ritmo": 2,
+      "lingua": 0,
+      "tono": 0,
+      "mondo": 3,
+      "emozione": 3,
+      "lunghezza": 0,
+      "sguardo": 0,
+      "finale": 1
+    }
+  },
+  {
+    "chiave": "ombra",
+    "nome": "L'Abitante dell'ombra",
+    "descrizione": "Il buio non ti spaventa, ti incuriosisce. Ti piacciono le storie che ti fanno controllare due volte la porta prima di dormire.",
+    "vettore": {
+      "ritmo": 3,
+      "lingua": 1,
+      "tono": 4,
+      "mondo": 3,
+      "emozione": 3,
+      "lunghezza": 2,
+      "sguardo": 0,
+      "finale": 2
+    }
+  },
+  {
+    "chiave": "filosofo",
+    "nome": "Il Filosofo tascabile",
+    "descrizione": "Preferisci libri brevi e densi, che si leggono in una sera e ti tengono sveglio per una settimana a pensarci.",
+    "vettore": {
+      "ritmo": 1,
+      "lingua": 2,
+      "tono": 2,
+      "mondo": 1,
+      "emozione": 1,
+      "lunghezza": 0,
+      "sguardo": 1,
+      "finale": 3
+    }
+  }
+]

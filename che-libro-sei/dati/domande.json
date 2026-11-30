@@ -1,0 +1,475 @@
+[
+  {
+    "blocco": "personalita",
+    "testo": "Ti propongono una cena in un locale nuovo: cucina etiope e giapponese insieme.",
+    "opzioni": [
+      {
+        "testo": "Prenoto subito, chissà cosa ne esce",
+        "preferenze": {
+          "mondo": 3,
+          "finale": 3,
+          "lingua": 3
+        }
+      },
+      {
+        "testo": "Ci vado se viene qualcuno che conosco",
+        "preferenze": {
+          "mondo": 2,
+          "finale": 2
+        }
+      },
+      {
+        "testo": "Leggo prima le recensioni",
+        "preferenze": {
+          "finale": 1,
+          "ritmo": 3
+        }
+      },
+      {
+        "testo": "Preferisco la trattoria di sempre",
+        "preferenze": {
+          "mondo": 0,
+          "finale": 1,
+          "lingua": 1
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "personalita",
+    "testo": "Il tuo sabato sera ideale?",
+    "opzioni": [
+      {
+        "testo": "Una festa piena di gente",
+        "preferenze": {
+          "ritmo": 4,
+          "emozione": 2
+        }
+      },
+      {
+        "testo": "Cena lunga con due amici",
+        "preferenze": {
+          "emozione": 3,
+          "ritmo": 2
+        }
+      },
+      {
+        "testo": "Divano, coperta e silenzio",
+        "preferenze": {
+          "ritmo": 1,
+          "emozione": 3,
+          "lunghezza": 3
+        }
+      },
+      {
+        "testo": "Una passeggiata da solo per la città",
+        "preferenze": {
+          "ritmo": 1,
+          "finale": 3,
+          "lingua": 3
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "personalita",
+    "testo": "Quando un film ti commuove…",
+    "opzioni": [
+      {
+        "testo": "piango, e non me ne vergogno",
+        "preferenze": {
+          "emozione": 4,
+          "tono": 2
+        }
+      },
+      {
+        "testo": "succede di rado, ma succede",
+        "preferenze": {
+          "emozione": 2
+        }
+      },
+      {
+        "testo": "preferisco i film che mi fanno pensare",
+        "preferenze": {
+          "emozione": 0,
+          "lingua": 3,
+          "finale": 3
+        }
+      },
+      {
+        "testo": "a dire il vero preferisco quelli che fanno paura",
+        "preferenze": {
+          "tono": 4,
+          "mondo": 3,
+          "ritmo": 3
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "personalita",
+    "testo": "Hai iniziato un libro che non ti prende. Cosa fai?",
+    "opzioni": [
+      {
+        "testo": "Lo finisco comunque, l'ho cominciato",
+        "preferenze": {
+          "lunghezza": 4,
+          "ritmo": 1
+        }
+      },
+      {
+        "testo": "Gli concedo cinquanta pagine",
+        "preferenze": {
+          "lunghezza": 2,
+          "ritmo": 2
+        }
+      },
+      {
+        "testo": "Lo mollo subito, ce ne sono troppi altri",
+        "preferenze": {
+          "ritmo": 4,
+          "lunghezza": 1
+        }
+      },
+      {
+        "testo": "Lo lascio sul comodino, magari ci torno",
+        "preferenze": {
+          "lunghezza": 3,
+          "finale": 2
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "personalita",
+    "testo": "Un amico racconta una storia palesemente esagerata.",
+    "opzioni": [
+      {
+        "testo": "Lo lascio fare, mi diverto",
+        "preferenze": {
+          "mondo": 3,
+          "emozione": 2
+        }
+      },
+      {
+        "testo": "Lo correggo, con gentilezza",
+        "preferenze": {
+          "mondo": 0,
+          "sguardo": 3
+        }
+      },
+      {
+        "testo": "Cerco i dettagli che non tornano",
+        "preferenze": {
+          "ritmo": 4,
+          "tono": 2,
+          "mondo": 0
+        }
+      },
+      {
+        "testo": "Mi chiedo perché abbia bisogno di raccontarla così",
+        "preferenze": {
+          "emozione": 3,
+          "finale": 3,
+          "lingua": 2
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Quanto tempo hai per leggere, di solito?",
+    "opzioni": [
+      {
+        "testo": "Pochi minuti, in metro o in pausa",
+        "preferenze": {
+          "lunghezza": 0,
+          "ritmo": 3
+        }
+      },
+      {
+        "testo": "Mezz'ora prima di dormire",
+        "preferenze": {
+          "lunghezza": 2
+        }
+      },
+      {
+        "testo": "Interi pomeriggi nel fine settimana",
+        "preferenze": {
+          "lunghezza": 4
+        }
+      },
+      {
+        "testo": "A periodi: niente per mesi, poi un'abbuffata",
+        "preferenze": {
+          "lunghezza": 3,
+          "ritmo": 3
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Davanti a una frase scritta benissimo…",
+    "opzioni": [
+      {
+        "testo": "rileggo la pagina e la sottolineo",
+        "preferenze": {
+          "lingua": 4
+        }
+      },
+      {
+        "testo": "mi piace, purché non rallenti la storia",
+        "preferenze": {
+          "lingua": 1,
+          "ritmo": 3
+        }
+      },
+      {
+        "testo": "mi basta che sia chiara",
+        "preferenze": {
+          "lingua": 0
+        }
+      },
+      {
+        "testo": "mi interessa meno di cosa prova il personaggio",
+        "preferenze": {
+          "lingua": 2,
+          "emozione": 4
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Che finale preferisci?",
+    "opzioni": [
+      {
+        "testo": "Chiuso, con tutti i conti che tornano",
+        "preferenze": {
+          "finale": 0
+        }
+      },
+      {
+        "testo": "Agrodolce",
+        "preferenze": {
+          "finale": 2,
+          "tono": 2
+        }
+      },
+      {
+        "testo": "Aperto, che mi tormenta per giorni",
+        "preferenze": {
+          "finale": 4
+        }
+      },
+      {
+        "testo": "Un colpo di scena che ribalta tutto",
+        "preferenze": {
+          "finale": 1,
+          "ritmo": 4
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Dove ti piacerebbe essere portato?",
+    "opzioni": [
+      {
+        "testo": "Nel mondo reale, quello di oggi",
+        "preferenze": {
+          "mondo": 0,
+          "sguardo": 2
+        }
+      },
+      {
+        "testo": "In un'altra epoca",
+        "preferenze": {
+          "mondo": 0,
+          "sguardo": 4
+        }
+      },
+      {
+        "testo": "In un mondo inventato da zero",
+        "preferenze": {
+          "mondo": 4,
+          "lunghezza": 3
+        }
+      },
+      {
+        "testo": "In un posto come il nostro, ma con qualcosa che non quadra",
+        "preferenze": {
+          "mondo": 3,
+          "finale": 4
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Quanto buio sopporti in un libro?",
+    "opzioni": [
+      {
+        "testo": "Poco: ne ho abbastanza fuori",
+        "preferenze": {
+          "tono": 0
+        }
+      },
+      {
+        "testo": "Un po' di malinconia mi piace",
+        "preferenze": {
+          "tono": 2
+        }
+      },
+      {
+        "testo": "Più è nero, più mi prende",
+        "preferenze": {
+          "tono": 4
+        }
+      },
+      {
+        "testo": "Dipende da come è scritto",
+        "preferenze": {
+          "tono": 3,
+          "lingua": 3
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Il libro ideale racconta…",
+    "opzioni": [
+      {
+        "testo": "una persona e quello che prova",
+        "preferenze": {
+          "sguardo": 0,
+          "emozione": 4
+        }
+      },
+      {
+        "testo": "una famiglia lungo gli anni",
+        "preferenze": {
+          "sguardo": 2,
+          "lunghezza": 4,
+          "emozione": 3
+        }
+      },
+      {
+        "testo": "un'epoca, una guerra, un paese",
+        "preferenze": {
+          "sguardo": 4
+        }
+      },
+      {
+        "testo": "un'idea che cambia il modo di vedere le cose",
+        "preferenze": {
+          "sguardo": 2,
+          "finale": 3,
+          "emozione": 0
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "L'ultimo libro che hai amato davvero era…",
+    "opzioni": [
+      {
+        "testo": "un classico",
+        "preferenze": {
+          "lingua": 3,
+          "lunghezza": 3,
+          "sguardo": 3
+        }
+      },
+      {
+        "testo": "un giallo o un thriller",
+        "preferenze": {
+          "ritmo": 4,
+          "tono": 3,
+          "mondo": 0
+        }
+      },
+      {
+        "testo": "fantasy o fantascienza",
+        "preferenze": {
+          "mondo": 4
+        }
+      },
+      {
+        "testo": "un romanzo contemporaneo",
+        "preferenze": {
+          "emozione": 3,
+          "lingua": 1
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "Quanto vuoi ridere mentre leggi?",
+    "opzioni": [
+      {
+        "testo": "Tanto, leggo anche per divertirmi",
+        "preferenze": {
+          "tono": 0,
+          "mondo": 2
+        }
+      },
+      {
+        "testo": "Mi basta un sorriso ogni tanto",
+        "preferenze": {
+          "tono": 1
+        }
+      },
+      {
+        "testo": "Ironia sì, comicità no",
+        "preferenze": {
+          "lingua": 3,
+          "finale": 2
+        }
+      },
+      {
+        "testo": "Non leggo per ridere",
+        "preferenze": {
+          "tono": 3
+        }
+      }
+    ]
+  },
+  {
+    "blocco": "gusti",
+    "testo": "In treno, il tuo vicino legge il tuo stesso libro.",
+    "opzioni": [
+      {
+        "testo": "Attacco subito bottone",
+        "preferenze": {
+          "ritmo": 3,
+          "emozione": 3
+        }
+      },
+      {
+        "testo": "Sorrido e basta",
+        "preferenze": {
+          "emozione": 2
+        }
+      },
+      {
+        "testo": "Mi imbarazza, quasi cambio posto",
+        "preferenze": {
+          "finale": 3,
+          "emozione": 1
+        }
+      },
+      {
+        "testo": "Sbircio a che pagina è arrivato",
+        "preferenze": {
+          "ritmo": 4,
+          "lunghezza": 2
+        }
+      }
+    ]
+  }
+]

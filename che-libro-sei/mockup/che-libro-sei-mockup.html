@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il libro che ti somiglia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Montserrat:wght@400..700&display=swap">
+<style>
+body{margin:0}
+/* Layout: barra + testata con logo + menu (come il tema Letteratu) → apertura con il test in una scheda di prestito → classifica → metodo → footer.
+   Token copiati dal child theme di Letteratu.it (sito a tema unico, chiaro) */
+:root{
+  --carta:#f7f2e8; --carta2:#efe6d6; --bianco:#fffdf8;
+  --ink:#1d1a16; --testo:#2b2722; --muto:#6f675c; --filo:#d8cdb9;
+  --acc:#f39200; --acc-t:#a85700;
+  --tit:"Fraunces",Georgia,"Times New Roman",serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--carta);color:var(--testo);font-family:var(--serif);font-size:18px;line-height:1.6}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--acc-t)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--carta)}
+
+/* testata */
+.barra{border-bottom:1px solid var(--filo);font-family:var(--sans);font-size:12px;color:var(--muto)}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;flex-wrap:wrap}
+.barra i{font-family:var(--serif);font-size:15px}
+.barra .mk{color:var(--acc-t);font-weight:600}
+.testata{text-align:center;padding-block:26px 18px}
+.testata img{height:82px;width:auto;margin:0 auto;mix-blend-mode:multiply;display:block}
+.menu{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);background:var(--carta);position:sticky;top:env(safe-area-inset-top, 0px);z-index:20}
+.menu ul{display:flex;justify-content:center;gap:clamp(14px,2.6vw,34px);overflow-x:auto;scrollbar-width:none;margin:0;padding:0 16px;list-style:none}
+.menu ul::-webkit-scrollbar{display:none}
+.menu a{display:block;padding:13px 0 11px;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;border-bottom:2px solid transparent;color:var(--ink);text-decoration:none}
+.menu a:hover,.menu a.on{border-color:var(--acc);color:var(--acc-t)}
+
+/* apertura */
+.hero{padding-block:44px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-t)}
+h1{font-family:var(--tit);font-weight:600;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-.028em;color:var(--ink);margin:14px 0 22px;text-wrap:balance}
+h1 em{font-weight:400;color:var(--acc-t)}
+.lede{font-size:20px;line-height:1.5;max-width:34em;margin:0}
+.hero .lede::first-letter{font-family:var(--tit);font-weight:600;font-size:66px;line-height:.78;float:left;padding:8px 10px 0 0;color:var(--ink)}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px;font-family:var(--sans);font-size:12px;color:var(--muto)}
+.facts b{display:block;font-family:var(--tit);font-style:italic;font-weight:500;font-size:34px;line-height:1;color:var(--acc);margin-bottom:4px}
+
+/* intestazione di sezione (dal tema) */
+.sez{display:flex;align-items:baseline;gap:18px;margin:0 0 18px}
+.sez h2{font-family:var(--tit);font-style:italic;font-weight:500;font-size:clamp(28px,3.2vw,38px);color:var(--ink);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sez::after{content:"";flex:1;border-top:1px solid var(--ink);transform:translateY(-6px);min-width:40px}
+
+/* scheda di prestito */
+.slip{background:var(--bianco);border:1px solid var(--filo);border-radius:2px;padding:28px;position:relative;box-shadow:0 14px 26px -18px rgba(40,25,5,.45)}
+.slip::before{content:"";position:absolute;left:0;right:0;top:58px;border-top:1px solid var(--filo)}
+.slip::after{content:"";position:absolute;left:0;right:0;top:62px;border-top:1px solid var(--filo)}
+.slip-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--muto);height:30px;margin-bottom:30px}
+.progress{flex:1;height:3px;background:var(--carta2);margin:0 16px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.q{font-family:var(--tit);font-weight:600;font-size:26px;line-height:1.18;letter-spacing:-.012em;color:var(--ink);margin:0 0 20px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:17px;text-align:left;background:transparent;color:var(--testo);border:1px solid var(--filo);border-radius:2px;padding:12px 16px;cursor:pointer;transition:border-color .15s, background .15s}
+.opt:hover{border-color:var(--acc);background:var(--carta)}
+.slip-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-family:var(--sans);font-size:12px;color:var(--muto)}
+.link-btn{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--acc-t);cursor:pointer;padding:4px 0}
+.link-btn[disabled]{color:var(--filo);cursor:default}
+.btn{font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--carta);border:1px solid var(--ink);border-radius:2px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--filo)}
+.btn.ghost:hover{border-color:var(--acc)}
+
+/* risultato */
+.result .stamp{position:absolute;right:22px;top:76px;transform:rotate(-7deg);border:2px solid var(--acc-t);color:var(--acc-t);font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:2px;opacity:.85}
+.profile-name{font-family:var(--tit);font-style:italic;font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:6px 0 10px;padding-right:110px}
+.profile-desc{margin:0 0 22px;font-size:18px}
+.pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;padding:20px 0;border-top:1px solid var(--filo)}
+.pick h3{font-family:var(--tit);font-weight:600;font-size:26px;letter-spacing:-.012em;color:var(--ink);margin:4px 0 0;line-height:1.12}
+.pick .by{font-family:var(--sans);font-size:12px;color:var(--muto);margin:6px 0 10px}
+.pick p{margin:0 0 14px;font-size:17px;line-height:1.5}
+.match{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-t)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.alts{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:16px;border-top:1px solid var(--filo)}
+.alt{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;font-family:var(--sans);font-size:12px;color:var(--muto)}
+.alt b{display:block;font-family:var(--tit);font-weight:600;font-size:17px;line-height:1.15;color:var(--ink);margin-bottom:3px}
+.alt a{font-weight:600}
+.share{margin-top:18px;padding-top:14px;border-top:1px solid var(--filo);display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-family:var(--sans);font-size:12px;color:var(--muto)}
+
+/* copertine generate */
+.cover{aspect-ratio:2/3;max-width:100%;border-radius:2px 5px 5px 2px;padding:10px 8px;display:flex;flex-direction:column;justify-content:space-between;color:#fffdf8;box-shadow:-3px 0 0 rgba(0,0,0,.14) inset,0 14px 22px -14px rgba(40,25,5,.55),0 2px 4px rgba(40,25,5,.18);overflow:hidden}
+.cover .t{font-family:var(--tit);font-weight:600;font-size:14px;line-height:1.12;word-break:break-word}
+.cover .a{font:600 8px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.cover.sm{padding:5px 4px;box-shadow:-2px 0 0 rgba(0,0,0,.14) inset,0 6px 10px -6px rgba(40,25,5,.5)}.cover.sm .t{font-size:7px}.cover.sm .a{display:none}
+
+/* classifica */
+section.band{padding-block:54px}
+.band.scura{background:var(--carta2)}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) 300px;gap:56px;margin-top:28px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:38px 42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--filo)}
+.rank li:first-child{border-top:0;padding-top:0}
+.rank .n{font-family:var(--tit);font-style:italic;font-size:30px;line-height:1;color:var(--acc);text-align:right;font-variant-numeric:tabular-nums}
+.rank .meta b{display:block;font-family:var(--tit);font-weight:600;font-size:19px;line-height:1.15;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .barwrap{height:4px;background:var(--bianco);margin-top:8px;overflow:hidden}
+.rank .barwrap i{display:block;height:100%;background:var(--acc)}
+.rank .c{font-family:var(--tit);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;min-width:3ch}
+.note{font-family:var(--sans);font-size:12px;color:var(--muto)}
+.empty{background:var(--bianco);border:1px dashed var(--filo);border-radius:2px;padding:28px;font-size:17px}
+.empty strong{color:var(--ink);font-family:var(--tit);font-style:italic;font-weight:500;font-size:24px;display:block;margin-bottom:6px}
+.side{border-left:1px solid var(--filo);padding-left:32px}
+.side h4{font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:8px;margin:30px 0 6px}
+.plist{list-style:none;margin:0 0 20px;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--filo);font-family:var(--tit);font-size:17px;color:var(--ink)}
+.plist span:last-child{font-family:var(--sans);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muto)}
+.total{font-family:var(--sans);font-size:12px;color:var(--muto)}
+.total b{font-family:var(--tit);font-style:italic;font-weight:500;font-size:54px;color:var(--acc);display:block;line-height:1;margin-bottom:4px}
+
+/* metodo */
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 32px;margin-top:30px}
+.axis b{display:block;font-family:var(--tit);font-weight:600;font-size:19px;color:var(--ink);margin-bottom:4px}
+.axis .scale{display:flex;justify-content:space-between;gap:8px;font:12px var(--sans);color:var(--muto);border-top:2px solid var(--acc);padding-top:6px}
+#metodo .lede{font-size:19px}
+
+footer{background:var(--ink);color:#c9bda8;padding-block:34px;font-family:var(--sans);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;gap:32px;justify-content:space-between;flex-wrap:wrap}
+footer i{font-family:var(--serif);font-size:16px;color:#f3ead9}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:28px 16px}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .side{border-left:0;padding-left:0}
+  .method{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .slip{padding:20px}
+  .testata img{height:64px}
+  .pick{grid-template-columns:84px minmax(0,1fr);gap:14px}
+  .alts{grid-template-columns:minmax(0,1fr)}
+  .method{grid-template-columns:minmax(0,1fr)}
+  .result .stamp{display:none}
+  .profile-name{padding-right:0}
+  .barra .hide-s{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head><body>
+<div class="barra"><div class="wrap"><i>Scrittori e scritture in rete</i><span class="mk">Mockup · nuova sezione</span><span class="hide-s">Sabato 28 novembre 2026</span></div></div>
+<div class="testata"><img src="data:image/png;base64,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" width="238" height="82" alt="Letteratu.it"></div>
+<nav class="menu" aria-label="Sezioni"><ul>
+  <li><a href="#test">Home</a></li><li><a href="#test">Biografie</a></li><li><a href="#test">Classici</a></li><li><a href="#test">Storie</a></li><li><a href="#test">Recensioni</a></li><li><a href="#test">Saggi</a></li><li><a href="#test" class="on">Che libro sei</a></li><li><a href="#test">L'Idea</a></li>
+</ul></nav>
+
+<main>
+  <div class="wrap hero" id="test">
+    <div>
+      <div class="eyebrow">Test di lettura</div>
+      <h1>Quattordici domande, cento libri, <em>uno che ti somiglia</em></h1>
+      <p class="lede">Le prime cinque domande vengono da un test di personalità breve, quello dei Big Five, riscritto con situazioni di tutti i giorni. Le altre chiedono dei tuoi gusti di lettore. Ogni libro della nostra biblioteca ha un punteggio su otto dimensioni, e cerchiamo quello più vicino a te.</p>
+      <div class="facts">
+        <div><b>100</b>libri schedati</div>
+        <div><b>8</b>dimensioni di lettura</div>
+        <div><b>3 minuti</b>per arrivare in fondo</div>
+      </div>
+    </div>
+    <div class="slip" id="slip" aria-live="polite"></div>
+  </div>
+
+  <section class="band scura" id="classifica">
+    <div class="wrap">
+      <div class="sez"><h2>I libri usciti più spesso</h2></div>
+      <p class="lede">La classifica si aggiorna dal vivo: ogni test completato aggiunge un voto al libro consigliato. Se ti esce un titolo già letto e chiedi il successivo, conta comunque il primo.</p>
+      <div class="board">
+        <div id="rank-area">
+          <div class="empty"><strong>Sto caricando la classifica…</strong>Tra pochi secondi qui compaiono i titoli.</div>
+        </div>
+        <aside class="side">
+          <div class="total" id="total"><b>–</b>test completati</div>
+          <h4>Profili più frequenti</h4>
+          <ul class="plist" id="plist"><li><span>Ancora nessun profilo</span><span>0</span></li></ul>
+          <p class="note" id="db-note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="metodo">
+    <div class="wrap">
+      <div class="sez"><h2>Come scegliamo il tuo libro</h2></div>
+      <p class="lede">Ogni risposta sposta il tuo profilo lungo otto assi. Alla fine misuriamo la distanza tra te e ciascuno dei cento libri, e ti proponiamo il più vicino con due alternative. Il legame tra personalità e gusti di lettura è stato studiato, per esempio da Rentfrow, Goldberg e Zilca nel 2011: chi ha molta apertura mentale tende verso romanzi complessi e finali aperti. Contano però di più i gusti che dichiari, e per questo occupano nove domande su quattordici.</p>
+      <div class="method" id="axes"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><i>Letteratu.it</i> · Scrittori e scritture in rete</span>
+    <span style="max-width:46em">Letteratu.it partecipa al Programma Affiliazione Amazon EU: se acquisti dai link di questa pagina riceviamo una piccola commissione, senza costi aggiuntivi per te.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+const AMAZON_TAG = "letteratu-21"; // segnaposto: sostituire con il tag reale
+const AXES = [
+  ["R","Ritmo","contemplativo","trascinante"],
+  ["D","Lingua","piana","densa"],
+  ["C","Tono","luminoso","nero"],
+  ["F","Mondo","realistico","fantastico"],
+  ["E","Emozione","cerebrale","viscerale"],
+  ["L","Lunghezza","breve","mattone"],
+  ["S","Sguardo","intimo","affresco storico"],
+  ["A","Finale","chiuso","aperto"]
+];
+const AX = {}; AXES.forEach((a,i)=>AX[a[0]]=i);
+
+// id | titolo | autore | vettore R D C F E L S A | perché
+const RAW = `
+eco-rosa|Il nome della rosa|Umberto Eco|23201432|Un'abbazia, sette giorni, un delitto: e intanto impari più medioevo che in un anno di liceo.
+marquez-cent|Cent'anni di solitudine|Gabriel García Márquez|23233342|Sette generazioni di Buendía, dove il miracolo arriva con la stessa naturalezza della pioggia.
+lampedusa-gattopardo|Il Gattopardo|Giuseppe Tomasi di Lampedusa|13202242|Il tramonto di una Sicilia nobile, raccontato da chi sa che tutto deve cambiare per restare com'è.
+ferrante-amica|L'amica geniale|Elena Ferrante|31204332|Due bambine di un rione napoletano e un'amicizia che si fa rivalità, amore, destino.
+dostoevskij-delitto|Delitto e castigo|Fëdor Dostoevskij|23404422|Il thriller psicologico per eccellenza, scritto dentro la testa di chi ha ucciso.
+orwell-1984|1984|George Orwell|31412241|Il Grande Fratello ti guarda, e dopo averlo letto noterai le telecamere ovunque.
+saint-principe|Il piccolo principe|Antoine de Saint-Exupéry|20133002|Novanta pagine che si leggono da bambini e si capiscono da adulti.
+levi-uomo|Se questo è un uomo|Primo Levi|12403140|Auschwitz con la precisione di un chimico, senza un aggettivo di troppo.
+bulgakov-maestro|Il maestro e Margherita|Michail Bulgakov|33242333|Il diavolo arriva a Mosca con un gatto parlante e mette a soqquadro l'Unione Sovietica.
+austen-orgoglio|Orgoglio e pregiudizio|Jane Austen|22003220|Dialoghi affilati come un fioretto e la coppia da cui discendono tutte le commedie romantiche.
+tolkien-anelli|Il Signore degli Anelli|J.R.R. Tolkien|22242430|Il mondo inventato più completo della letteratura, con mappe, lingue e nostalgia.
+saramago-cecita|Cecità|José Saramago|23423233|Un'epidemia di cecità bianca svuota una città di ogni regola: quel che resta sono le persone.
+mccarthy-strada|La strada|Cormac McCarthy|22414113|Un padre e un figlio in un mondo bruciato, e un amore che non ha bisogno di parole.
+murakami-norwegian|Norwegian Wood|Haruki Murakami|11204202|Tokyo, fine anni Sessanta, un ragazzo diviso tra due ragazze e una malinconia che resta addosso.
+murakami-kafka|Kafka sulla spiaggia|Haruki Murakami|22233304|Un quindicenne in fuga, un vecchio che parla coi gatti e pesci che piovono dal cielo.
+kafka-processo|Il processo|Franz Kafka|13321124|Josef K. viene arrestato una mattina senza sapere perché, e non lo saprà mai.
+svevo-zeno|La coscienza di Zeno|Italo Svevo|13102213|L'ultima sigaretta, rimandata per tutta la vita: il romanzo più ironico del Novecento italiano.
+calvino-barone|Il barone rampante|Italo Calvino|22022121|Un ragazzo sale su un albero per ripicca e decide di non scendere più.
+calvino-citta|Le città invisibili|Italo Calvino|04141014|Marco Polo descrive a Kublai Khan cinquantacinque città che forse sono una sola.
+calvino-viaggiatore|Se una notte d'inverno un viaggiatore|Italo Calvino|14121204|Un romanzo che inizia dieci volte e ha te, lettore, come protagonista.
+salinger-holden|Il giovane Holden|J.D. Salinger|21204102|Tre giorni a New York con un sedicenne che odia i falsi e non sa dove vanno le anatre d'inverno.
+fitzgerald-gatsby|Il grande Gatsby|F. Scott Fitzgerald|22203132|Feste sfrenate, una luce verde in fondo al molo e il sogno americano che va in frantumi.
+bronte-cime|Cime tempestose|Emily Brontë|22404312|Brughiere, vento e una passione così feroce da sembrare una maledizione.
+bronte-jane|Jane Eyre|Charlotte Brontë|22203311|Un'orfana che non si piega a nessuno e un segreto chiuso nella soffitta di Thornfield.
+flaubert-bovary|Madame Bovary|Gustave Flaubert|13303222|Emma sogna i romanzi e si annoia in provincia: il ritratto più spietato dell'insoddisfazione.
+tolstoj-anna|Anna Karenina|Lev Tolstoj|12304431|Ogni famiglia infelice lo è a modo suo, e questa la segui per novecento pagine senza fiato.
+tolstoj-guerra|Guerra e pace|Lev Tolstoj|12203441|Napoleone, la Russia e cinque famiglie: un mattone che si legge come una serie tv.
+manzoni-sposi|I promessi sposi|Alessandro Manzoni|12202440|Riletto da adulti, fuori dall'obbligo scolastico, è un romanzo d'avventura con la peste di mezzo.
+dumas-montecristo|Il conte di Montecristo|Alexandre Dumas|41203420|La vendetta più lunga e paziente mai scritta, mille pagine che volano.
+christie-indiani|Dieci piccoli indiani|Agatha Christie|40201100|Dieci sconosciuti su un'isola, una filastrocca, e uno alla volta spariscono.
+doyle-baskerville|Il mastino dei Baskerville|Arthur Conan Doyle|41211100|Sherlock Holmes, la brughiera nebbiosa e un cane che forse viene dall'inferno.
+larsson-uomini|Uomini che odiano le donne|Stieg Larsson|40302421|Un giornalista e una hacker indimenticabile riaprono un caso di quarant'anni fa.
+dicker-quebert|La verità sul caso Harry Quebert|Joël Dicker|40202411|Un colpo di scena ogni trenta pagine, fino all'ultima riga.
+camilleri-forma|La forma dell'acqua|Andrea Camilleri|31101121|Il primo Montalbano: Vigàta, un cadavere eccellente e una lingua che sa di sale.
+sciascia-civetta|Il giorno della civetta|Leonardo Sciascia|22301042|Il primo romanzo sulla mafia quando ancora si diceva che la mafia non esisteva.
+saviano-gomorra|Gomorra|Roberto Saviano|31403241|Il Sistema visto da dentro, tra porto di Napoli, cave di cemento e rifiuti tossici.
+buzzati-tartari|Il deserto dei Tartari|Dino Buzzati|12312114|Giovanni Drogo aspetta un nemico che non arriva mai, e intanto passa la vita.
+pavese-luna|La luna e i falò|Cesare Pavese|12303132|Un emigrato torna nelle Langhe a cercare le sue radici e trova le ferite della guerra.
+ginzburg-lessico|Lessico famigliare|Natalia Ginzburg|11103131|Una famiglia raccontata attraverso le frasi che ripeteva a tavola, con un'ironia tenerissima.
+morante-storia|La Storia|Elsa Morante|12404441|Roma in guerra vista dagli ultimi: una maestra, suo figlio piccolo e un cane di nome Bella.
+fenoglio-questione|Una questione privata|Beppe Fenoglio|32303142|Un partigiano attraversa le Langhe sotto la pioggia per una domanda su una ragazza.
+tabucchi-pereira|Sostiene Pereira|Antonio Tabucchi|21202141|Lisbona 1938, un giornalista tranquillo scopre di avere una coscienza.
+baricco-seta|Seta|Alessandro Baricco|22103013|Un mercante di bachi da seta, il Giappone e un amore fatto quasi solo di silenzi.
+baricco-novecento|Novecento|Alessandro Baricco|21213012|Un pianista nato su un transatlantico che non ha mai messo piede a terra.
+cognetti-montagne|Le otto montagne|Paolo Cognetti|21203101|Un'amicizia lunga una vita, tra un ragazzo di città e uno di montagna.
+ammaniti-paura|Io non ho paura|Niccolò Ammaniti|41303111|Estate torrida, un bambino scopre un buco nel terreno e quello che c'è dentro.
+janeczek-leica|La ragazza con la Leica|Helena Janeczek|13202242|Gerda Taro, la prima fotoreporter di guerra, ricostruita da chi l'ha amata.
+scurati-m|M. Il figlio del secolo|Antonio Scurati|22302441|L'ascesa di Mussolini raccontata come un romanzo, con i documenti alla mano.
+veronesi-colibri|Il colibrì|Sandro Veronesi|31203212|Un uomo che sta fermo mentre tutto intorno a lui crolla, e resiste.
+desiati-spatriati|Spatriati|Mario Desiati|22203212|Due ragazzi di Martina Franca che non trovano il loro posto, fino a Berlino.
+dipietrantonio-arminuta|L'Arminuta|Donatella Di Pietrantonio|31204011|A tredici anni viene restituita alla famiglia che non conosceva: un libro che stringe la gola.
+ardone-treno|Il treno dei bambini|Viola Ardone|30104130|Napoli 1946, i bambini poveri partono per il Nord ospiti di famiglie sconosciute.
+ferrante-figlia|La figlia oscura|Elena Ferrante|21304003|Una vacanza al mare e una bambola rubata: il lato della maternità di cui non si parla.
+bradbury-fahrenheit|Fahrenheit 451|Ray Bradbury|31332131|Un pompiere che i libri li brucia, finché non ne legge uno.
+huxley-mondo|Il mondo nuovo|Aldous Huxley|22331242|Una società felice per decreto, dove il dolore è stato abolito insieme alla libertà.
+herbert-dune|Dune|Frank Herbert|32241441|Un pianeta di sabbia, la spezia che tutti vogliono e un ragazzo destinato a cambiare l'universo.
+asimov-fondazione|Fondazione|Isaac Asimov|31140241|Un matematico prevede il crollo dell'impero galattico e prova ad accorciare i secoli bui.
+leguin-mano|La mano sinistra delle tenebre|Ursula K. Le Guin|13242232|Un pianeta di ghiaccio i cui abitanti non hanno un genere fisso: fantascienza che fa pensare.
+lem-solaris|Solaris|Stanisław Lem|13341104|Un oceano pensante che restituisce agli scienziati i loro fantasmi più privati.
+adams-guida|Guida galattica per gli autostoppisti|Douglas Adams|41041111|La Terra viene demolita per far posto a un'autostrada iperspaziale. Portati un asciugamano.
+atwood-ancella|Il racconto dell'ancella|Margaret Atwood|22423242|Nella Repubblica di Galaad le donne fertili non hanno più nome: inquietante perché plausibile.
+ishiguro-non|Non lasciarmi|Kazuo Ishiguro|11324213|Tre ragazzi cresciuti in un collegio inglese scoprono a poco a poco a cosa sono destinati.
+ishiguro-resta|Quel che resta del giorno|Kazuo Ishiguro|02203122|Un maggiordomo perfetto ripensa alla vita, e capisce cosa ha sacrificato per la perfezione.
+rowling-pietra|Harry Potter e la pietra filosofale|J.K. Rowling|40142200|Undici anni, una lettera da Hogwarts e un mondo in cui hai sempre desiderato vivere.
+ende-storia|La storia infinita|Michael Ende|31143301|Un ragazzino ruba un libro e ci finisce dentro, per salvare Fantàsia dal Nulla.
+rothfuss-vento|Il nome del vento|Patrick Rothfuss|31142401|Un leggendario mago racconta la sua vita a un cronista, e ogni leggenda era più piccola del vero.
+martin-trono|Il trono di spade|George R.R. Martin|31432441|Casate in guerra per un trono e un inverno in arrivo: nessuno è al sicuro, nemmeno i protagonisti.
+shelley-frankenstein|Frankenstein|Mary Shelley|22333112|Scritto da una diciannovenne, è la prima storia di fantascienza ed è ancora la più triste.
+stoker-dracula|Dracula|Bram Stoker|31342301|Diari, lettere e telegrammi ricostruiscono l'arrivo del conte in Inghilterra.
+stevenson-jekyll|Lo strano caso del dottor Jekyll e del signor Hyde|Robert Louis Stevenson|31331012|Cento pagine sul mostro che ognuno di noi tiene chiuso a chiave.
+king-shining|Shining|Stephen King|40433301|Un inverno isolati in un albergo vuoto, e un padre che a poco a poco cambia.
+king-it|It|Stephen King|40443411|Sette ragazzi di Derry, un clown e la paura più antica: quella di crescere.
+harris-silenzio|Il silenzio degli innocenti|Thomas Harris|40402201|Una giovane agente dell'FBI deve chiedere aiuto al dottor Lecter.
+wilde-dorian|Il ritratto di Dorian Gray|Oscar Wilde|22322112|Il ritratto invecchia al posto suo, e tra un aforisma e l'altro arriva la tragedia.
+melville-moby|Moby Dick|Herman Melville|14312423|Achab insegue la balena bianca in un romanzo che è anche enciclopedia, sermone e poema.
+conrad-tenebra|Cuore di tenebra|Joseph Conrad|13402034|Risalendo il fiume Congo verso Kurtz, e verso il buio del colonialismo.
+nabokov-lolita|Lolita|Vladimir Nabokov|24303203|La prosa più seducente del Novecento al servizio di un narratore che non devi credere.
+lee-siepe|Il buio oltre la siepe|Harper Lee|21203240|Alabama anni Trenta, un avvocato difende un uomo nero e sua figlia guarda e impara.
+walker-viola|Il colore viola|Alice Walker|21304241|Celie scrive a Dio perché non ha nessun altro, e lettera dopo lettera si riprende la vita.
+morrison-amatissima|Amatissima|Toni Morrison|14424243|Una casa infestata dal fantasma di una figlia, e dal ricordo della schiavitù.
+steinbeck-furore|Furore|John Steinbeck|21303341|Una famiglia dell'Oklahoma in viaggio verso la California, durante la Grande Depressione.
+steinbeck-topi|Uomini e topi|John Steinbeck|30304021|Due braccianti, un sogno di fattoria tutta loro, e un finale che non si dimentica.
+hemingway-vecchio|Il vecchio e il mare|Ernest Hemingway|20203001|Un pescatore, un marlin gigante, tre giorni in mare. Tutto qui, ed è moltissimo.
+hesse-siddharta|Siddharta|Hermann Hesse|11102002|Il viaggio di un giovane indiano che cerca la saggezza fuori da ogni maestro.
+camus-straniero|Lo straniero|Albert Camus|21300013|Meursault non piange al funerale della madre, e questo lo condannerà più del delitto.
+kafka-metamorfosi|La metamorfosi|Franz Kafka|21332014|Gregor si sveglia trasformato in un insetto, e la sua prima preoccupazione è il lavoro.
+williams-stoner|Stoner|John Williams|11203111|La vita ordinaria di un professore di letteratura, e chi lo legge non la dimentica più.
+yanagihara-vita|Una vita come tante|Hanya Yanagihara|11404411|Quattro amici a New York e un passato che uno di loro non riesce a raccontare.
+tartt-cardellino|Il cardellino|Donna Tartt|22203412|Un ragazzo sopravvive a un attentato al museo e si porta via un piccolo quadro.
+tartt-dio|Dio di illusioni|Donna Tartt|32302402|Un gruppo di studenti di greco antico, un omicidio confessato alla prima pagina.
+eugenides-middlesex|Middlesex|Jeffrey Eugenides|22103431|Tre generazioni di greco-americani e un gene che passa di nonno in nipote.
+franzen-correzioni|Le correzioni|Jonathan Franzen|22202432|Una madre vuole riunire i figli per l'ultimo Natale: ritratto feroce e comico della famiglia americana.
+harari-sapiens|Sapiens. Da animali a dèi|Yuval Noah Harari|31100341|Settantamila anni di storia umana in un saggio che si legge come un romanzo.
+bryson-breve|Breve storia di (quasi) tutto|Bill Bryson|31001320|Dal Big Bang al DNA, spiegato da qualcuno che ha la tua stessa curiosità e molto più spirito.
+rovelli-sette|Sette brevi lezioni di fisica|Carlo Rovelli|21011012|La relatività e i quanti in ottanta pagine, con una prosa che sembra poesia.
+krakauer-wild|Nelle terre estreme|Jon Krakauer|30303112|Un ragazzo regala tutto e parte per l'Alaska. Krakauer ricostruisce perché.
+keyes-algernon|Fiori per Algernon|Daniel Keyes|20324101|Il diario di un uomo che diventa un genio grazie a un esperimento, e poi.
+gaarder-sofia|Il mondo di Sofia|Jostein Gaarder|21021322|Una ragazza riceve lettere anonime che le raccontano la storia della filosofia.
+frank-diario|Diario|Anne Frank|10304240|Due anni nascosta in un alloggio segreto, raccontati con l'intelligenza di una tredicenne.
+suskind-profumo|Il profumo|Patrick Süskind|32322212|Parigi, Settecento: un uomo senza odore che ha il naso migliore del mondo.
+`;
+const BOOKS = RAW.trim().split("\n").map(l=>{const [id,t,a,v,h]=l.split("|");return {id,t,a,v:v.split("").map(Number),h};});
+const BY_ID = Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+
+const PROFILES = [
+  {k:"cartografo",n:"Il Cartografo di mondi",d:"Ti piace perderti in universi costruiti pezzo per pezzo, con mappe, genealogie e regole proprie. Un libro lungo per te è una promessa.",v:[3,2,2,4,2,4,3,1]},
+  {k:"investigatore",n:"L'Investigatore notturno",d:"Leggi con il fiato sospeso e una matita in mano per segnare gli indizi. Vuoi una trama che corre e un finale che torna.",v:[4,0,3,0,1,2,1,0]},
+  {k:"cuore",n:"Il Cuore esposto",d:"Cerchi personaggi che ti restano accanto per settimane. Non ti spaventa piangere, anzi: è il segno che il libro ha funzionato.",v:[2,1,2,0,4,2,1,1]},
+  {k:"alchimista",n:"L'Alchimista delle parole",d:"Ti fermi sulle frasi, rileggi, sottolinei. Ami i libri che si aprono a più letture e non ti danno tutte le risposte.",v:[1,4,2,2,2,2,1,4]},
+  {k:"testimone",n:"Il Testimone",d:"Leggi per capire come la Storia passa sopra le persone. Ti interessano le epoche, le guerre, le ingiustizie raccontate da vicino.",v:[2,2,3,0,3,3,4,1]},
+  {k:"viaggiatore",n:"Il Viaggiatore lento",d:"Ti piace prenderti tempo, entrare in una famiglia o in un secolo e restarci. I classici per te sono amici, non compiti.",v:[1,3,2,0,3,4,3,1]},
+  {k:"esploratore",n:"L'Esploratore del futuro",d:"Ti accendono le idee: società immaginate, mondi possibili, domande su dove stiamo andando. La trama serve a mettere alla prova un pensiero.",v:[3,1,3,4,1,2,4,2]},
+  {k:"sognatore",n:"Il Sognatore lieve",d:"Vuoi libri brevi che ti lasciano qualcosa di luminoso, magari con un tocco di magia. Leggi per respirare meglio.",v:[2,0,0,3,3,0,0,1]},
+  {k:"ombra",n:"L'Abitante dell'ombra",d:"Il buio non ti spaventa, ti incuriosisce. Ti piacciono le storie che ti fanno controllare due volte la porta prima di dormire.",v:[3,1,4,3,3,2,0,2]},
+  {k:"filosofo",n:"Il Filosofo tascabile",d:"Preferisci libri brevi e densi, che si leggono in una sera e ti tengono sveglio per una settimana a pensarci.",v:[1,2,2,1,1,0,1,3]}
+];
+
+// Ogni opzione indica il valore preferito su alcuni assi (0-4)
+const QUESTIONS = [
+  {q:"Ti propongono una cena in un locale nuovo: cucina etiope e giapponese insieme.",o:[
+    ["Prenoto subito, chissà cosa ne esce",{F:3,A:3,D:3}],
+    ["Ci vado se viene qualcuno che conosco",{F:2,A:2}],
+    ["Leggo prima le recensioni",{A:1,R:3}],
+    ["Preferisco la trattoria di sempre",{F:0,A:1,D:1}]]},
+  {q:"Il tuo sabato sera ideale?",o:[
+    ["Una festa piena di gente",{R:4,E:2}],
+    ["Cena lunga con due amici",{E:3,R:2}],
+    ["Divano, coperta e silenzio",{R:1,E:3,L:3}],
+    ["Una passeggiata da solo per la città",{R:1,A:3,D:3}]]},
+  {q:"Quando un film ti commuove…",o:[
+    ["piango, e non me ne vergogno",{E:4,C:2}],
+    ["succede di rado, ma succede",{E:2}],
+    ["preferisco i film che mi fanno pensare",{E:0,D:3,A:3}],
+    ["a dire il vero preferisco quelli che fanno paura",{C:4,F:3,R:3}]]},
+  {q:"Hai iniziato un libro che non ti prende. Cosa fai?",o:[
+    ["Lo finisco comunque, l'ho cominciato",{L:4,R:1}],
+    ["Gli concedo cinquanta pagine",{L:2,R:2}],
+    ["Lo mollo subito, ce ne sono troppi altri",{R:4,L:1}],
+    ["Lo lascio sul comodino, magari ci torno",{L:3,A:2}]]},
+  {q:"Un amico racconta una storia palesemente esagerata.",o:[
+    ["Lo lascio fare, mi diverto",{F:3,E:2}],
+    ["Lo correggo, con gentilezza",{F:0,S:3}],
+    ["Cerco i dettagli che non tornano",{R:4,C:2,F:0}],
+    ["Mi chiedo perché abbia bisogno di raccontarla così",{E:3,A:3,D:2}]]},
+  {q:"Quanto tempo hai per leggere, di solito?",o:[
+    ["Pochi minuti, in metro o in pausa",{L:0,R:3}],
+    ["Mezz'ora prima di dormire",{L:2}],
+    ["Interi pomeriggi nel fine settimana",{L:4}],
+    ["A periodi: niente per mesi, poi un'abbuffata",{L:3,R:3}]]},
+  {q:"Davanti a una frase scritta benissimo…",o:[
+    ["rileggo la pagina e la sottolineo",{D:4}],
+    ["mi piace, purché non rallenti la storia",{D:1,R:3}],
+    ["mi basta che sia chiara",{D:0}],
+    ["mi interessa meno di cosa prova il personaggio",{D:2,E:4}]]},
+  {q:"Che finale preferisci?",o:[
+    ["Chiuso, con tutti i conti che tornano",{A:0}],
+    ["Agrodolce",{A:2,C:2}],
+    ["Aperto, che mi tormenta per giorni",{A:4}],
+    ["Un colpo di scena che ribalta tutto",{A:1,R:4}]]},
+  {q:"Dove ti piacerebbe essere portato?",o:[
+    ["Nel mondo reale, quello di oggi",{F:0,S:2}],
+    ["In un'altra epoca",{F:0,S:4}],
+    ["In un mondo inventato da zero",{F:4,L:3}],
+    ["In un posto come il nostro, ma con qualcosa che non quadra",{F:3,A:4}]]},
+  {q:"Quanto buio sopporti in un libro?",o:[
+    ["Poco: ne ho abbastanza fuori",{C:0}],
+    ["Un po' di malinconia mi piace",{C:2}],
+    ["Più è nero, più mi prende",{C:4}],
+    ["Dipende da come è scritto",{C:3,D:3}]]},
+  {q:"Il libro ideale racconta…",o:[
+    ["una persona e quello che prova",{S:0,E:4}],
+    ["una famiglia lungo gli anni",{S:2,L:4,E:3}],
+    ["un'epoca, una guerra, un paese",{S:4}],
+    ["un'idea che cambia il modo di vedere le cose",{S:2,A:3,E:0}]]},
+  {q:"L'ultimo libro che hai amato davvero era…",o:[
+    ["un classico",{D:3,L:3,S:3}],
+    ["un giallo o un thriller",{R:4,C:3,F:0}],
+    ["fantasy o fantascienza",{F:4}],
+    ["un romanzo contemporaneo",{E:3,D:1}]]},
+  {q:"Quanto vuoi ridere mentre leggi?",o:[
+    ["Tanto, leggo anche per divertirmi",{C:0,F:2}],
+    ["Mi basta un sorriso ogni tanto",{C:1}],
+    ["Ironia sì, comicità no",{D:3,A:2}],
+    ["Non leggo per ridere",{C:3}]]},
+  {q:"In treno, il tuo vicino legge il tuo stesso libro.",o:[
+    ["Attacco subito bottone",{R:3,E:3}],
+    ["Sorrido e basta",{E:2}],
+    ["Mi imbarazza, quasi cambio posto",{A:3,E:1}],
+    ["Sbircio a che pagina è arrivato",{R:4,L:2}]]}
+];
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const amazon = b=>"https://www.amazon.it/s?k="+encodeURIComponent(b.t+" "+b.a)+"&i=stripbooks&tag="+AMAZON_TAG;
+
+function hue(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%360;return h;}
+function cover(b,sm){
+  const h=hue(b.id), l=b.v[AX.C]>=3?24:36;
+  return `<div class="cover${sm?" sm":""}" style="background:linear-gradient(160deg,hsl(${h} 45% ${l+8}%),hsl(${(h+30)%360} 50% ${l}%))" aria-hidden="true"><div class="t">${esc(b.t)}</div><div class="a">${esc(b.a)}</div></div>`;
+}
+
+let answers = [];
+let step = 0;
+let ranking = [], shown = 0, profile = null;
+
+function userVector(){
+  const sum=Array(8).fill(0), n=Array(8).fill(0);
+  answers.forEach((ai,qi)=>{ if(ai==null) return; const t=QUESTIONS[qi].o[ai][1]; for(const k in t){sum[AX[k]]+=t[k];n[AX[k]]++;} });
+  return sum.map((s,i)=>n[i]?s/n[i]:2);
+}
+const dist=(a,b)=>Math.sqrt(a.reduce((s,x,i)=>s+(x-b[i])**2,0));
+const MAXD = Math.sqrt(8*16);
+const pct = d=>Math.max(40, Math.round(100 - d*7)); // affinità in percentuale, scala leggibile
+
+function renderQuestion(){
+  const q=QUESTIONS[step];
+  $("#slip").className="slip";
+  $("#slip").innerHTML=`
+    <div class="slip-head"><span>Domanda ${step+1} di ${QUESTIONS.length}</span><div class="progress"><i style="width:${(step/QUESTIONS.length)*100}%"></i></div><span>${step<5?"Personalità":"Gusti"}</span></div>
+    <p class="q">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt" id="opt-${step}-${i}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>
+    <div class="slip-foot"><button class="link-btn" id="back" ${step===0?"disabled":""}>← Indietro</button><span>Nessuna risposta è sbagliata</span></div>`;
+  $("#slip").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answers[step]=+b.dataset.i; step++; step<QUESTIONS.length?renderQuestion():finish();});
+  $("#back").onclick=()=>{if(step>0){step--;renderQuestion();}};
+}
+
+function finish(){
+  const u=userVector();
+  ranking = BOOKS.map(b=>({b,d:dist(u,b.v)})).sort((x,y)=>x.d-y.d);
+  profile = PROFILES.map(p=>({p,d:dist(u,p.v)})).sort((x,y)=>x.d-y.d)[0].p;
+  shown = 0;
+  renderResult();
+  record(ranking[0].b.id, profile.k);
+}
+
+function renderResult(){
+  const main=ranking[shown], alts=[ranking[shown+1],ranking[shown+2]];
+  const b=main.b;
+  $("#slip").className="slip result";
+  $("#slip").innerHTML=`
+    <div class="slip-head"><span>Il tuo profilo di lettore</span><span></span></div>
+    <span class="stamp">Consigliato</span>
+    <div class="profile-name">${esc(profile.n)}</div>
+    <p class="profile-desc">${esc(profile.d)}</p>
+    <div class="pick">
+      ${cover(b)}
+      <div>
+        <div class="match">Affinità ${pct(main.d)}%</div>
+        <h3>${esc(b.t)}</h3>
+        <div class="by">${esc(b.a)}</div>
+        <p>${esc(b.h)}</p>
+        <div class="actions">
+          <a class="btn acc" href="${amazon(b)}" target="_blank" rel="sponsored noopener">Vedi su Amazon</a>
+          <button class="btn ghost" id="read">L'ho già letto</button>
+        </div>
+      </div>
+    </div>
+    <div class="alts">${alts.map(a=>`<div class="alt">${cover(a.b,true)}<div><b>${esc(a.b.t)}</b>${esc(a.b.a)} · ${pct(a.d)}%<br><a href="${amazon(a.b)}" target="_blank" rel="sponsored noopener">Su Amazon</a></div></div>`).join("")}</div>
+    <div class="share"><button class="btn ghost" id="copy">Copia il risultato</button><button class="link-btn" id="again">Rifai il test</button><span id="copied"></span></div>`;
+  $("#read").onclick=()=>{ if(shown+3<ranking.length){shown++;renderResult();} };
+  $("#again").onclick=()=>{answers=[];step=0;renderQuestion();};
+  $("#copy").onclick=()=>{
+    const txt=`Al test di Letteratu.it sono uscito «${profile.n}» e il mio libro è ${b.t} di ${b.a}. Tu che lettore sei?`;
+    const done=()=>$("#copied").textContent="Copiato, incollalo dove vuoi";
+    try{navigator.clipboard.writeText(txt).then(done,()=>{$("#copied").textContent=txt;});}catch(e){$("#copied").textContent=txt;}
+  };
+}
+
+// assi del metodo
+$("#axes").innerHTML=AXES.map(a=>`<div class="axis"><b>${a[1]}</b><div class="scale"><span>${a[2]}</span><span>${a[3]}</span></div></div>`).join("");
+
+// ---- classifica condivisa ----
+let db=null, canWrite=true, pending=null;
+async function record(libro, prof){
+  if(!db){ pending={libro,prof}; return; }
+  if(!canWrite) return;
+  try{ await db.collection("esiti").add({libro, profilo:prof, t:Date.now()}); }
+  catch(e){ if(e && e.code==="invalid_argument"){canWrite=false;} }
+}
+function renderBoard(docs){
+  const counts={}, pc={}; let total=0;
+  docs.forEach(d=>{const x=d.data()||{}; if(!BY_ID[x.libro]) return; total++; counts[x.libro]=(counts[x.libro]||0)+1; const p=PROFILES.find(p=>p.k===x.profilo); if(p) pc[p.k]=(pc[p.k]||0)+1;});
+  $("#total").innerHTML=`<b>${total}</b>test completati`;
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  if(!top.length){
+    $("#rank-area").innerHTML=`<div class="empty"><strong>La classifica parte dal tuo test</strong>Completa le quattordici domande qui sopra: il libro che ti esce sarà il primo in lista.</div>`;
+  } else {
+    const max=top[0][1];
+    $("#rank-area").innerHTML=`<ol class="rank">${top.map(([id,c],i)=>{const b=BY_ID[id];return `<li><span class="n">${i+1}</span>${cover(b,true)}<div class="meta"><b>${esc(b.t)}</b><span class="note">${esc(b.a)} · <a href="${amazon(b)}" target="_blank" rel="sponsored noopener">Amazon</a></span><div class="barwrap"><i style="width:${(c/max)*100}%"></i></div></div><span class="c">${c}</span></li>`;}).join("")}</ol>`;
+  }
+  const ps=Object.entries(pc).sort((a,b)=>b[1]-a[1]);
+  $("#plist").innerHTML = ps.length ? ps.map(([k,c])=>`<li><span>${esc(PROFILES.find(p=>p.k===k).n)}</span><span>${c}</span></li>`).join("") : `<li><span>Ancora nessun profilo</span><span>0</span></li>`;
+}
+function offline(msg){
+  $("#rank-area").innerHTML=`<div class="empty"><strong>Classifica non disponibile qui</strong>${esc(msg)}</div>`;
+  $("#total").innerHTML=`<b>–</b>test completati`;
+}
+
+renderQuestion();
+
+(async()=>{
+  const use = window.claude && window.claude.use;
+  if(!use){
+    // Mockup aperto dal disco: classifica dimostrativa salvata solo in questo browser.
+    const KEY="ltu_mockup_esiti";
+    const leggi=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}};
+    const mostra=()=>renderBoard(leggi().map(x=>({data:()=>x})));
+    db={collection:()=>({add:async x=>{const a=leggi();a.push(x);try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}mostra();}})};
+    $("#db-note").textContent="Mockup: la classifica è dimostrativa e resta solo in questo browser. Sul sito la gestisce il plugin.";
+    mostra();
+    if(pending){ const p=pending; pending=null; record(p.libro,p.prof); }
+    return;
+  }
+  db = await window.claude.use("db");
+  if(!db){ offline("Accedi per vedere e alimentare la classifica condivisa."); return; }
+  const user = await window.claude.use("user");
+  if(user){ try{ const w=await user.can("data.write"); if(w===false){canWrite=false; $("#db-note").textContent="Puoi consultare la classifica: il tuo test non verrà conteggiato.";} }catch(e){} }
+  let loaded=false;
+  const timer=setTimeout(()=>{ if(!loaded) $("#db-note").textContent="La classifica ci sta mettendo più del solito, potrebbe non essere aggiornata."; },10000);
+  db.collection("esiti").orderBy("t","desc").limit(1000).onSnapshot(s=>{
+    if(!s.metadata.fromCache){loaded=true;clearTimeout(timer);}
+    renderBoard(s.docs);
+  },e=>{ clearTimeout(timer); offline("Non riesco a leggere i risultati in questo momento."); });
+  if(pending){ const p=pending; pending=null; record(p.libro,p.prof); }
+})();
+})();
+</script>
+
+</body></html>

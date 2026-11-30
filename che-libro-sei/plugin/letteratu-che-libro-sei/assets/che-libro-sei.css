@@ -1,0 +1,123 @@
+/* Che libro sei – Letteratu.it
+ * Usa le variabili del child theme (--carta, --ink, --acc, --tit...).
+ * I valori dopo la virgola sono di riserva: servono solo se il plugin gira con un altro tema.
+ * Tutte le classi hanno il prefisso ltu- per non scontrarsi con il tema.
+ */
+.ltu-cls{
+	--l-carta:var(--carta,#f7f2e8); --l-carta2:var(--carta2,#efe6d6); --l-bianco:var(--bianco,#fffdf8);
+	--l-ink:var(--ink,#1d1a16); --l-testo:var(--testo,#2b2722); --l-muto:var(--muto,#6f675c); --l-filo:var(--filo,#d8cdb9);
+	--l-acc:var(--acc,#f39200); --l-acc-t:var(--acc-t,#a85700);
+	--l-tit:var(--tit,"Fraunces",Georgia,serif); --l-serif:var(--serif,"Newsreader",Georgia,serif); --l-sans:var(--sans,"Montserrat",system-ui,sans-serif);
+	color:var(--l-testo); font-family:var(--l-serif);
+}
+.ltu-cls *{box-sizing:border-box}
+.ltu-cls a{color:inherit;text-decoration:none}
+.ltu-cls :focus-visible{outline:3px solid var(--l-acc);outline-offset:2px}
+
+/* Neutralizza le regole del corpo articolo (.testo a, .testo ul, capolettera) quando il test
+   è inserito dentro un articolo. Il selettore doppio alza la specificità sopra quella del tema. */
+.ltu-cls.ltu-cls a{border-bottom:0}
+.ltu-cls.ltu-cls ol,.ltu-cls.ltu-cls ul{list-style:none;margin:0;padding:0}
+.ltu-cls.ltu-cls li{margin:0;padding-left:0}
+.ltu-cls.ltu-cls li::marker{content:none}
+.ltu-cls.ltu-cls p::first-letter{all:unset}
+
+/* etichette e bottoni */
+.ltu-k{font:700 11px var(--l-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--l-acc-t)}
+.ltu-note{font:12px/1.5 var(--l-sans);color:var(--l-muto)}
+.ltu-note a{color:var(--l-acc-t);font-weight:600}
+.ltu-link{font:600 12px var(--l-sans);letter-spacing:.06em;text-transform:uppercase;background:none;border:0;color:var(--l-acc-t);cursor:pointer;padding:4px 0}
+.ltu-link[disabled]{color:var(--l-filo);cursor:default}
+.ltu-btn{font:600 12px var(--l-sans);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--l-ink);background:var(--l-ink);color:var(--l-carta);border-radius:2px;padding:12px 18px;cursor:pointer;display:inline-block;line-height:1.2}
+.ltu-cls .ltu-btn--acc{background:var(--l-acc);border-color:var(--l-acc);color:var(--l-ink)}
+.ltu-cls .ltu-btn--ghost{background:transparent;color:var(--l-ink);border-color:var(--l-filo)}
+.ltu-btn--ghost:hover{border-color:var(--l-acc)}
+.ltu-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* scheda di prestito */
+.ltu-slip{background:var(--l-bianco);border:1px solid var(--l-filo);border-radius:2px;padding:28px;position:relative;box-shadow:0 14px 26px -18px rgba(40,25,5,.45)}
+.ltu-slip::before,.ltu-slip::after{content:"";position:absolute;left:0;right:0;border-top:1px solid var(--l-filo)}
+.ltu-slip::before{top:58px}.ltu-slip::after{top:62px}
+.ltu-slip__head{display:flex;justify-content:space-between;align-items:center;font:12px var(--l-sans);letter-spacing:.04em;color:var(--l-muto);height:30px;margin-bottom:30px}
+.ltu-progress{flex:1;height:3px;background:var(--l-carta2);margin:0 16px;overflow:hidden}
+.ltu-progress i{display:block;height:100%;background:var(--l-acc);transition:width .3s}
+.ltu-q{font-family:var(--l-tit);font-weight:600;font-size:26px;line-height:1.18;letter-spacing:-.012em;color:var(--l-ink);margin:0 0 20px;text-wrap:balance}
+.ltu-opts{display:grid;gap:10px}
+.ltu-opt{font:inherit;font-size:17px;line-height:1.4;text-align:left;background:transparent;color:var(--l-testo);border:1px solid var(--l-filo);border-radius:2px;padding:12px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.ltu-opt:hover{border-color:var(--l-acc);background:var(--l-carta)}
+.ltu-slip__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font:12px var(--l-sans);color:var(--l-muto)}
+
+/* risultato */
+.ltu-stamp{position:absolute;right:22px;top:76px;transform:rotate(-7deg);border:2px solid var(--l-acc-t);color:var(--l-acc-t);font:700 10px var(--l-sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:2px;opacity:.85}
+.ltu-profile{font-family:var(--l-tit);font-style:italic;font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.02em;color:var(--l-ink);margin:6px 0 10px;padding-right:110px}
+.ltu-profile-desc{margin:0 0 22px;font-size:18px;line-height:1.55}
+.ltu-pick{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;padding:20px 0;border-top:1px solid var(--l-filo)}
+.ltu-pick h3{font-family:var(--l-tit);font-weight:600;font-size:26px;letter-spacing:-.012em;color:var(--l-ink);margin:4px 0 0;line-height:1.12}
+.ltu-pick h3 a:hover{color:var(--l-acc-t)}
+.ltu-by{font:12px var(--l-sans);color:var(--l-muto);margin:6px 0 10px}
+.ltu-pick p{margin:0 0 14px;font-size:17px;line-height:1.5}
+.ltu-alts{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:16px;border-top:1px solid var(--l-filo)}
+.ltu-alt{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;font:12px/1.5 var(--l-sans);color:var(--l-muto)}
+.ltu-alt__t{display:block;font-family:var(--l-tit);font-weight:600;font-size:17px;line-height:1.15;color:var(--l-ink);margin-bottom:3px}
+.ltu-alt a[data-ltu-amazon]{color:var(--l-acc-t);font-weight:600}
+.ltu-share{margin-top:18px;padding-top:14px;border-top:1px solid var(--l-filo);display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:12px var(--l-sans);color:var(--l-muto)}
+
+/* copertine */
+.ltu-cover{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;width:100%;max-width:100%;object-fit:cover;border-radius:2px 5px 5px 2px;padding:10px 8px;color:#fffdf8;overflow:hidden;box-shadow:-3px 0 0 rgba(0,0,0,.14) inset,0 14px 22px -14px rgba(40,25,5,.55),0 2px 4px rgba(40,25,5,.18)}
+img.ltu-cover{padding:0;display:block}
+.ltu-cover__t{font-family:var(--l-tit);font-weight:600;font-size:14px;line-height:1.12;word-break:break-word}
+.ltu-cover__a{font:600 8px var(--l-sans);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.ltu-cover--sm{padding:5px 4px;box-shadow:-2px 0 0 rgba(0,0,0,.14) inset,0 6px 10px -6px rgba(40,25,5,.5)}
+.ltu-cover--sm .ltu-cover__t{font-size:7px}.ltu-cover--sm .ltu-cover__a{display:none}
+
+/* classifica */
+.ltu-sez{display:flex;align-items:baseline;gap:18px;margin:0 0 18px}
+.ltu-sez h2{font-family:var(--l-tit);font-style:italic;font-weight:500;font-size:clamp(28px,3.2vw,38px);color:var(--l-ink);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ltu-sez::after{content:"";flex:1;border-top:1px solid var(--l-ink);transform:translateY(-6px);min-width:40px}
+.ltu-board__grid{display:grid;grid-template-columns:minmax(0,1.7fr) 300px;gap:56px}
+.ltu-board--solo .ltu-board__grid{grid-template-columns:minmax(0,1fr)}
+.ltu-rank{list-style:none;margin:0;padding:0}
+.ltu-rank li{display:grid;grid-template-columns:38px 42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--l-filo);margin:0}
+.ltu-rank li:first-child{border-top:0;padding-top:0}
+.ltu-rank__n{font-family:var(--l-tit);font-style:italic;font-size:30px;line-height:1;color:var(--l-acc);text-align:right;font-variant-numeric:tabular-nums}
+.ltu-rank__meta{min-width:0}
+.ltu-rank__t{display:block;font-family:var(--l-tit);font-weight:600;font-size:19px;line-height:1.15;color:var(--l-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltu-rank__t:hover{color:var(--l-acc-t)}
+.ltu-bar{height:4px;background:var(--l-carta2);margin-top:8px;overflow:hidden}
+.ltu-bar i{display:block;height:100%;background:var(--l-acc)}
+.ltu-rank__c{font-family:var(--l-tit);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;color:var(--l-ink);text-align:right;min-width:3ch}
+.ltu-empty{background:var(--l-bianco);border:1px dashed var(--l-filo);border-radius:2px;padding:28px;font-size:17px}
+.ltu-empty strong{display:block;color:var(--l-ink);font-family:var(--l-tit);font-style:italic;font-weight:500;font-size:24px;margin-bottom:6px}
+.ltu-board__side{border-left:1px solid var(--l-filo);padding-left:32px}
+.ltu-board__side h4{font:700 11px var(--l-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--l-ink);border-bottom:1px solid var(--l-ink);padding-bottom:8px;margin:30px 0 6px}
+.ltu-total{font:12px var(--l-sans);color:var(--l-muto)}
+.ltu-total b{display:block;font-family:var(--l-tit);font-style:italic;font-weight:500;font-size:54px;line-height:1;color:var(--l-acc);margin-bottom:4px}
+.ltu-plist{list-style:none;margin:0;padding:0}
+.ltu-plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--l-filo);font-family:var(--l-tit);font-size:17px;color:var(--l-ink);margin:0}
+.ltu-plist span:last-child{font:600 13px var(--l-sans);font-variant-numeric:tabular-nums;color:var(--l-muto)}
+
+/* box nella scheda del singolo libro */
+.ltu-scheda{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:start;padding:24px 0;margin:0 0 32px;border-top:1px solid var(--l-filo);border-bottom:1px solid var(--l-filo)}
+.ltu-scheda__a{font:600 14px var(--l-sans);color:var(--l-ink);margin:8px 0 6px}
+.ltu-scheda__h{font-size:20px;line-height:1.45;font-style:italic;margin:0 0 14px}
+.ltu-scheda .ltu-note{margin:0 0 14px}
+.ltu-affiliati{margin-top:32px;padding-top:14px;border-top:1px solid var(--l-filo)}
+
+@media (max-width:900px){
+	.ltu-board__grid{grid-template-columns:minmax(0,1fr);gap:32px}
+	.ltu-board__side{border-left:0;padding-left:0}
+}
+@media (max-width:480px){
+	.ltu-slip{padding:20px}
+	.ltu-pick{grid-template-columns:84px minmax(0,1fr);gap:14px}
+	.ltu-alts{grid-template-columns:minmax(0,1fr)}
+	.ltu-stamp{display:none}
+	.ltu-profile{padding-right:0;font-size:30px}
+	.ltu-q{font-size:23px}
+	.ltu-scheda{grid-template-columns:100px minmax(0,1fr);gap:18px}
+}
+@media (prefers-reduced-motion:reduce){.ltu-cls *{transition:none!important}}
+
+/* Titoli-link: colore fisso anche dentro .testo, arancio solo al passaggio del mouse */
+.ltu-cls.ltu-cls .ltu-pick h3 a,.ltu-cls.ltu-cls .ltu-alt__t,.ltu-cls.ltu-cls .ltu-rank__t{color:var(--l-ink)}
+.ltu-cls.ltu-cls .ltu-pick h3 a:hover,.ltu-cls.ltu-cls .ltu-alt__t:hover,.ltu-cls.ltu-cls .ltu-rank__t:hover{color:var(--l-acc-t)}
